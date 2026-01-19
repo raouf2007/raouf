@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LOVE_GIFT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background video -->
+  <div class="bg">
+    <video id="bgVideo" class="bgVideo" autoplay muted loop playsinline preload="auto">
+      <source src="tulip.mp4" type="video/mp4" />
+    </video>
+    <div class="bgShade"></div>
+  </div>
+
+  <!-- Audio (starts after first interaction) -->
+  <audio id="bgAudio" preload="auto" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Fixed title -->
+  <header class="fixedTitle">
+    <h1>حاسبة بلي الموقع تدخليلو هكذاك برك ؟ لازم نتعبك شوية</h1>
+  </header>
+
+  <!-- Scroll container -->
+  <main id="scroller" class="scroller">
+
+    <!-- STEP 1 -->
+    <section id="step1" class="screen card">
+      <div class="content">
+        <div class="kicker">الخطوة الأولى</div>
+
+        <div class="field">
+          <label class="label">اكتبي الرمز</label>
+          <input id="pass1" class="input" inputmode="numeric" autocomplete="off" placeholder="••••••••" />
+        </div>
+
+        <button id="check1" class="btn">تحقق</button>
+
+        <div id="wrong1" class="toast hidden">عيب عليك</div>
+
+        <div id="hint1" class="hint hidden">
+          يحسراه لازم حتى نقولولك ولا ؟ تعيي نتي بزاف
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" class="screen card">
+      <div class="content">
+        <div class="kicker">الخطوة الثانية</div>
+
+        <p class="question">افضل كلمة نحب تقوليهالي بصح منحبش نقولك بلي نحبها</p>
+
+        <div class="field">
+          <label class="label">اكتبي الإجابة</label>
+          <input id="pass2" class="input" autocomplete="off" placeholder="..." />
+        </div>
+
+        <button id="check2" class="btn">تحقق</button>
+
+        <div id="wrong2" class="toast hidden">عيب عليك</div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" class="screen card">
+      <div class="content">
+        <div class="kicker">الخطوة الثالثة</div>
+
+        <p class="desc">اكتبي رسالة تعبري فيها كيما تحبي.</p>
+
+        <form id="messageForm" class="form">
+          <textarea id="messageInput" class="textarea" rows="7" maxlength="1000"
+            placeholder="اكتبي رسالتك هنا..."></textarea>
+
+          <div class="row">
+            <div id="charCount" class="muted">0/1000</div>
+            <div id="sendError" class="error hidden">عيب عليك</div>
+          </div>
+
+          <button class="btn" type="submit">إرسال الرسالة</button>
+        </form>
+
+        <div id="messageSuccess" class="success hidden">
+          <div class="successTitle">تم إرسال رسالتك بنجاح</div>
+          <div class="muted">شكراً لك على مشاركة مشاعرك الصادقة.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section id="intro" class="screen card">
+      <div class="content">
+        <div class="kicker">…</div>
+        <p class="big">
+          بما انك لحقتي هنا بغيت نمدلك هدية جديدة تماما وطبعا عبارة عن ممم ذرك تشوفي بعينك
+        </p>
+        <div class="muted">اسحبي لتحت…</div>
+      </div>
+    </section>
+
+    <!-- Reasons container (will be filled by JS) -->
+    <section id="reasonsMount" class="mount"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
